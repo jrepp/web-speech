@@ -1,0 +1,21 @@
+{
+  "name": "web-stt",
+  "version": "1.0.0",
+  "description": "Browser-local TTS test page using Kokoro and Transformers.js.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "vite": "^8.0.16"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "kokoro-js": "^1.2.1"
+  }
+}

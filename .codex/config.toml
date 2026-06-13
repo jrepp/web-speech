@@ -1,0 +1,51 @@
+[mcp_servers.safari]
+command = "safari-mcp"
+enabled = true
+
+[mcp_servers.safari.tools.safari_navigate]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_tabs]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_read_page]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_screenshot]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_extract]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_evaluate]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_browser]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_wait]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_console]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_snapshot]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_run_script]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_history]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_keyboard]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_click]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_fill]
+approval_mode = "approve"
+
+[mcp_servers.safari.tools.safari_site]
+approval_mode = "approve"

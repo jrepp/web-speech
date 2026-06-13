@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browser TTS Test</title>
+  </head>
+  <body>
+    <main id="app">
+      <section class="workspace" aria-labelledby="title">
+        <header class="masthead">
+          <div>
+            <p class="eyebrow">Local browser speech</p>
+            <h1 id="title">TTS + STT Lab</h1>
+          </div>
+          <div class="status" id="status">Idle</div>
+        </header>
+
+        <div class="layout">
+          <section class="panel editor" aria-label="Text to synthesize">
+            <label for="prompt">Text</label>
+            <textarea id="prompt" spellcheck="true">Kokoro is an open-weight text to speech model that can run locally in a browser with Transformers.js and WebAssembly.</textarea>
+            <div class="actions">
+              <button id="load" type="button">Load model</button>
+              <button id="generate" type="button">Generate speech</button>
+              <button id="stream" type="button">Stream speech</button>
+            </div>
+          </section>
+
+          <aside class="panel controls" aria-label="Synthesis controls">
+            <label for="voice">Voice</label>
+            <select id="voice"></select>
+
+            <label for="dtype">Model dtype</label>
+            <select id="dtype">
+              <option value="q4" selected>q4 - faster Safari streaming</option>
+              <option value="q8">q8 - smaller download, slower Safari inference</option>
+              <option value="fp32">fp32 - largest, highest quality</option>
+            </select>
+
+            <label for="ttsMode">Text processing</label>
+            <select id="ttsMode">
+              <option value="direct" selected>direct tokenizer - Safari fallback</option>
+              <option value="phonemized">full phonemization - experimental</option>
+            </select>
+
+            <label for="speed">Speed <output id="speedValue">1.00x</output></label>
+            <input id="speed" type="range" min="0.7" max="1.35" step="0.05" value="1" />
+
+            <div class="metrics" aria-live="polite">
+              <div>
+                <span>Load</span>
+                <strong id="loadTime">-</strong>
+              </div>
+              <div>
+                <span>Generate</span>
+                <strong id="generateTime">-</strong>
+              </div>
+              <div>
+                <span>Sample rate</span>
+                <strong id="sampleRate">-</strong>
+              </div>
+              <div>
+                <span>First audio</span>
+                <strong id="firstAudioTime">-</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="panel player" aria-label="Generated audio">
+          <audio id="audio" controls></audio>
+          <a id="download" class="download disabled" download="kokoro-tts.wav" aria-disabled="true">Download WAV</a>
+          <p id="progress" class="progress"></p>
+        </section>
+
+        <section class="speech-section" aria-labelledby="sttTitle">
+          <header class="section-header">
+            <div>
+              <p class="eyebrow">Local browser STT</p>
+              <h2 id="sttTitle">Speech recognition</h2>
+            </div>
+            <div class="status status-secondary" id="sttStatus">Idle</div>
+          </header>
+
+          <div class="layout">
+            <section class="panel editor stt-editor" aria-label="Speech to text input">
+              <label for="sttFile">Audio file</label>
+              <input id="sttFile" type="file" accept="audio/*" />
+              <div class="mic-controls" aria-label="Microphone controls">
+                <button id="sttMicEnable" type="button">Enable mic</button>
+                <button id="sttMicRecord" type="button" disabled>Start recording</button>
+                <button id="sttMicLive" type="button" disabled>Start live STT</button>
+                <button id="sttMicTranscribe" type="button" disabled>Transcribe mic</button>
+              </div>
+              <p id="sttMicStatus" class="mic-status">Microphone disabled</p>
+              <pre id="sttLiveStats" class="live-stats" aria-live="polite"></pre>
+              <textarea id="transcript" readonly spellcheck="false" placeholder="Transcript output"></textarea>
+              <div class="actions">
+                <button id="sttLoad" type="button">Load STT model</button>
+                <button id="transcribe" type="button">Transcribe file</button>
+              </div>
+            </section>
+
+            <aside class="panel controls" aria-label="Transcription controls">
+              <label for="sttModel">STT model</label>
+              <select id="sttModel">
+                <option value="Xenova/whisper-tiny.en" selected>Whisper tiny.en - baseline</option>
+                <option value="Xenova/whisper-base.en">Whisper base.en - quality</option>
+              </select>
+
+              <label for="sttDtype">Model dtype</label>
+              <select id="sttDtype">
+                <option value="q4" selected>q4 - Safari-compatible baseline</option>
+              </select>
+
+              <label for="sttChunkLength">Chunking</label>
+              <select id="sttChunkLength">
+                <option value="0" selected>single pass</option>
+                <option value="15">15s chunks</option>
+                <option value="30">30s chunks</option>
+              </select>
+
+              <div class="metrics" aria-live="polite">
+                <div>
+                  <span>Load</span>
+                  <strong id="sttLoadTime">-</strong>
+                </div>
+                <div>
+                  <span>Decode</span>
+                  <strong id="sttDecodeTime">-</strong>
+                </div>
+                <div>
+                  <span>Transcribe</span>
+                  <strong id="sttTranscribeTime">-</strong>
+                </div>
+                <div>
+                  <span>Audio</span>
+                  <strong id="sttAudioLength">-</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <p id="sttProgress" class="progress"></p>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
